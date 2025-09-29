@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Goal Our Path</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.5s, color 0.3s;
+        }
+        
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --accent-color: #FF9933;
+            --secondary-color: #555;
+            --card-bg: #f9f9f9;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-color);
+            z-index: 1000;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --accent-color: #FF9933;
+            --secondary-color: #aaa;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+            width: 90%;
+            z-index: 10;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            z-index: 100;
+        }
+        
+        .main-text {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 2.5rem;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px var(--shadow);
+            position: relative;
+        }
+        
+        .text-animation {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .text-animation:nth-child(1) { animation-delay: 0.2s; }
+        .text-animation:nth-child(2) { animation-delay: 0.4s; }
+        .text-animation:nth-child(3) { animation-delay: 0.6s; }
+        .text-animation:nth-child(4) { animation-delay: 0.8s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF9933, #FF8C00);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(255, 153, 51, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+            z-index: 1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 153, 51, 0.5);
+            background: linear-gradient(135deg, #FF8C00, #FF9933);
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            z-index: -1;
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        /* Pulsing animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(255, 153, 51, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 10px 25px rgba(255, 153, 51, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(255, 153, 51, 0.4);
+            }
+        }
+        
+        .btn.pulse {
+            animation: pulse 2.5s infinite;
+        }
+        
+        /* Floating animation for text */
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        .main-text {
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        /* Background decorative elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .bg-element-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-color);
+            top: -100px;
+            left: -100px;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        .bg-element-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-color);
+            bottom: -50px;
+            right: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        .bg-element-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent-color);
+            top: 50%;
+            left: 10%;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: 2.8rem;
+            }
+            
+            .btn {
+                font-size: 1.1rem;
+                padding: 1rem 2.5rem;
+            }
+            
+            .bg-element-1, .bg-element-2, .bg-element-3 {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-text {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                font-size: 1rem;
+                padding: 0.9rem 2rem;
+            }
+            
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Subtle text shadow effect */
+        .text-shadow {
+            text-shadow: 3px 3px 6px var(--shadow);
+        }
+        
+        /* Decorative line under text */
+        .text-underline {
+            height: 4px;
+            width: 100px;
+            background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    
+    <div class="bg-element bg-element-1"></div>
+    <div class="bg-element bg-element-2"></div>
+    <div class="bg-element bg-element-3"></div>
+    
+    <div class="container">
+        <h1 class="main-text text-shadow">
+            <span class="text-animation">YOUR</span> 
+            <span class="text-animation">GOAL</span><br>
+            <span class="text-animation">OUR</span> 
+            <span class="text-animation">PATH</span>
+        </h1>
+        
+        <div class="text-underline"></div>
+        
+        <a href="detail.html">
+    <button class="btn pulse">START JOURNEY</button>
+</a>
+
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
+        });
+        
+        // Button click effect
+        const button = document.querySelector('.btn');
+        
+        button.addEventListener('click', function() {
+            // Add a ripple effect
+            const ripple = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            ripple.style.width = ripple.style.height = `${diameter}px`;
+            ripple.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            ripple.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            ripple.classList.add('ripple');
+            
+            // Add styles for ripple
+            const rippleStyles = document.createElement('style');
+            rippleStyles.innerHTML = `
+                .ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background-color: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    z-index: -1;
+                }
+                
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            
+            // Only add the style once
+            if (!document.querySelector('.ripple-styles')) {
+                rippleStyles.classList.add('ripple-styles');
+                document.head.appendChild(rippleStyles);
+            }
+            
+            // Remove existing ripples
+            const existingRipples = button.querySelectorAll('.ripple');
+            existingRipples.forEach(ripple => ripple.remove());
+            
+            button.appendChild(ripple);
+            
+            // Remove ripple after animation
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+            
+            // Simulate navigation (you can replace this with actual navigation)
+            setTimeout(() => {
+                // Create a success message
+                const message = document.createElement('div');
+                message.textContent = 'Starting your journey...';
+                message.style.position = 'fixed';
+                message.style.top = '50%';
+                message.style.left = '50%';
+                message.style.transform = 'translate(-50%, -50%)';
+                message.style.background = 'var(--card-bg)';
+                message.style.color = 'var(--text-color)';
+                message.style.padding = '1.5rem 2.5rem';
+                message.style.borderRadius = '10px';
+                message.style.boxShadow = '0 10px 30px var(--shadow)';
+                message.style.zIndex = '1000';
+                message.style.fontWeight = '600';
+                message.style.animation = 'fadeInUp 0.5s ease';
+                
+                document.body.appendChild(message);
+                
+                // Remove message after 2 seconds
+                setTimeout(() => {
+                    message.style.animation = 'fadeOut 0.5s ease forwards';
+                    setTimeout(() => {
+                        message.remove();
+                    }, 500);
+                }, 2000);
+            }, 300);
+        });
+        
+        // Add fadeOut animation for the message
+        const fadeOutStyle = document.createElement('style');
+        fadeOutStyle.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%); }
+                to { opacity: 0; transform: translate(-50%, -40%); }
+            }
+        `;
+        document.head.appendChild(fadeOutStyle);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --accent-color: #FF9933;
+            --accent-dark: #e07a00;
+            --secondary-color: #555;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --input-bg: #f5f5f5;
+            --success-color: #2ecc71;
+        }
+        
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --accent-color: #FF9933;
+            --accent-dark: #e07a00;
+            --secondary-color: #aaa;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(255, 255, 255, 0.05);
+            --input-bg: #2a2a2a;
+            --success-color: #27ae60;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 2rem;
+            transition: background-color 0.5s, color 0.3s;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 153, 51, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 153, 51, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+        
+        h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-dark));
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .results-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 153, 51, 0.1);
+        }
+        
+        .results-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-dark));
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .results-header h2 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .results-header h2 i {
+            font-size: 1.8rem;
+        }
+        
+        .results-header p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .match-summary {
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(255, 140, 0, 0.1));
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .match-stat {
+            text-align: center;
+        }
+        
+        .match-stat .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .match-stat .label {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        /* Career Cards - Vertical Layout */
+        .career-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .career-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            cursor: pointer;
+        }
+        
+        .career-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .career-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.03), transparent);
+            z-index: 0;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+        
+        .career-card.highlight {
+            border: 2px solid var(--accent-color);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 153, 51, 0.2);
+        }
+        
+        .career-card.highlight:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+        
+        .career-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .career-icon {
+            font-size: 2rem;
+            margin-right: 12px;
+            background: rgba(255, 153, 51, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .match-score {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: auto;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+        }
+        
+        .career-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .skill-tag {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--accent-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .learning-path {
+            margin-top: 1.8rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed rgba(255, 153, 51, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .learning-path h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .learning-path h4 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .learning-path ol {
+            padding-left: 1.5rem;
+        }
+        
+        .learning-path li {
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+            padding-left: 0.5rem;
+            position: relative;
+        }
+        
+        .learning-path li::marker {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .learning-path li::before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0.7rem;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 153, 51, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-color);
+            z-index: 1000;
+            transform: scaleY(1);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .page-transition.fade-out {
+            transform: scaleY(0);
+            transform-origin: bottom;
+        }
+        
+        .results-container {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in 0.5s forwards;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 153, 51, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+        
+        .modal-close:hover {
+            color: var(--accent-color);
+            background: rgba(255, 153, 51, 0.1);
+        }
+        
+        .modal-body {
+            line-height: 1.6;
+        }
+        
+        .modal-icon {
+            font-size: 2.2rem;
+            background: rgba(255, 153, 51, 0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .modal-match-score {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+        }
+        
+        .modal-description {
+            margin: 1.5rem 0;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+        
+        .modal-section {
+            margin: 2rem 0;
+        }
+        
+        .modal-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-section h4 i {
+            color: var(--accent-color);
+        }
+        
+        .modal-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        
+        .modal-skill-tag {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .modal-learning-path {
+            padding-left: 1.5rem;
+        }
+        
+        .modal-learning-path li {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            padding-left: 0.5rem;
+            position: relative;
+        }
+        
+        .modal-learning-path li::marker {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .modal-learning-path li::before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0.7rem;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+        }
+        
+        .modal-btn-outline {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+        
+        .modal-btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .results-container {
+                padding: 2rem;
+            }
+            
+            .career-card {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .modal-close {
+                align-self: flex-end;
+                margin-top: -3rem;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .results-container {
+                padding: 1.5rem;
+            }
+            
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .career-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .match-summary {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .modal-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon" id="modalIcon"></span>
+                    <span id="modalCareerTitle"></span>
+                    <span class="modal-match-score" id="modalMatchScore"></span>
+                </h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description" id="modalDescription"></p>
+                
+                <div class="modal-section">
+                    <h4><i class="fas fa-tools"></i> Key Skills Required</h4>
+                    <div class="modal-skills" id="modalSkills"></div>
+                </div>
+                
+                <div class="modal-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Learning Path</h4>
+                    <ol class="modal-learning-path" id="modalLearningPath"></ol>
+                </div>
+                
+                <div class="modal-actions">
+                    <a href="dashbord.html" style="text-decoration: none;">
+                    <button class="modal-btn modal-btn-outline" id="modalSaveBtn">
+                        <i class="fas fa-bookmark"></i> Save Career
+                    </button>
+                    </a>
+                    <a href="chatbot.html" style="text-decoration: none;">
+                    <button class="modal-btn" id="modalExploreBtn">
+                        <i class="fas fa-external-link-alt"></i> Chat Bot
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeToggle">☀️</button>
+            <h1>Career Path Recommendations</h1>
+            <p class="subtitle">Based on your profile, we've found the perfect career matches that align with your skills, interests, and goals</p>
+        </header>
+        
+        <div class="content">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2><i class="fas fa-chart-line"></i> Your Top Career Matches</h2>
+                    <p>We've analyzed your profile and found these careers with the highest compatibility scores</p>
+                </div>
+                
+                <div class="match-summary">
+                    <div class="match-stat">
+                        <div class="value">3</div>
+                        <div class="label">Career Options</div>
+                    </div>
+                    <div class="match-stat">
+                        <div class="value">92%</div>
+                        <div class="label">Highest Match</div>
+                    </div>
+                    <div class="match-stat">
+                        <div class="value">85%</div>
+                        <div class="label">Average Match</div>
+                    </div>
+                    <div class="match-stat">
+                        <div class="value">12</div>
+                        <div class="label">Skills Matched</div>
+                    </div>
+                </div>
+                
+                <div class="career-cards" id="careerCards">
+                    <div class="career-card highlight" data-career="fullstack">
+                        <h3>
+                            <span class="career-icon"><i class="fas fa-laptop-code"></i></span>
+                            Full Stack Developer
+                            <span class="match-score">92% Match</span>
+                        </h3>
+                        <p>Full Stack Developers build both the front-end and back-end of websites and applications. They work with various programming languages and frameworks to create functional and visually appealing digital products.</p>
+                        
+                        <div class="skills-tags">
+                            <span class="skill-tag">Programming</span>
+                            <span class="skill-tag">Problem-solving</span>
+                            <span class="skill-tag">Creativity</span>
+                            <span class="skill-tag">Analytical Thinking</span>
+                        </div>
+                        
+                        <div class="learning-path">
+                            <h4><i class="fas fa-graduation-cap"></i> Personalized Learning Path:</h4>
+                            <ul>
+                                <li>Learn HTML, CSS, and JavaScript fundamentals</li>
+                                <li>Master a front-end framework like React or Vue</li>
+                                <li>Learn back-end development with Node.js or Python</li>
+                                <li>Understand databases and API integration</li>
+                                <li>Build portfolio projects to showcase your skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="career-card" data-career="datascience">
+                        <h3>
+                            <span class="career-icon"><i class="fas fa-chart-bar"></i></span>
+                            Data Scientist
+                            <span class="match-score">85% Match</span>
+                        </h3>
+                        <p>Data Scientists analyze complex data to extract insights and help organizations make data-driven decisions. They use statistical methods, machine learning, and programming to solve business problems.</p>
+                        
+                        <div class="skills-tags">
+                            <span class="skill-tag">Analytical Thinking</span>
+                            <span class="skill-tag">Statistics</span>
+                            <span class="skill-tag">Programming</span>
+                            <span class="skill-tag">Problem-solving</span>
+                        </div>
+                        
+                        <div class="learning-path">
+                            <h4><i class="fas fa-graduation-cap"></i> Personalized Learning Path:</h4>
+                            <ul>
+                                <li>Learn Python programming and key libraries (Pandas, NumPy)</li>
+                                <li>Study statistics and probability fundamentals</li>
+                                <li>Explore machine learning algorithms and techniques</li>
+                                <li>Learn data visualization tools like Tableau or Matplotlib</li>
+                                <li>Work on real-world data analysis projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="career-card" data-career="uxui">
+                        <h3>
+                            <span class="career-icon"><i class="fas fa-palette"></i></span>
+                            UX/UI Designer
+                            <span class="match-score">78% Match</span>
+                        </h3>
+                        <p>UX/UI Designers create intuitive and visually appealing digital interfaces. They focus on user research, wireframing, prototyping, and testing to ensure products meet user needs.</p>
+                        
+                        <div class="skills-tags">
+                            <span class="skill-tag">Creativity</span>
+                            <span class="skill-tag">Empathy</span>
+                            <span class="skill-tag">Problem-solving</span>
+                            <span class="skill-tag">Attention to Detail</span>
+                        </div>
+                        
+                        <div class="learning-path">
+                            <h4><i class="fas fa-graduation-cap"></i> Personalized Learning Path:</h4>
+                            <ul>
+                                <li>Learn design principles and color theory</li>
+                                <li>Master design tools like Figma or Adobe XD</li>
+                                <li>Study user research and testing methodologies</li>
+                                <li>Understand information architecture and interaction design</li>
+                                <li>Build a portfolio with diverse design projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn" id="saveResultsBtn">
+                        <i class="fas fa-download"></i> Save Results
+                    </button>
+                    <button class="btn btn-outline" id="backBtn">
+                        <i class="fas fa-arrow-left"></i> Back to Form
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const backBtn = document.getElementById('backBtn');
+        const saveResultsBtn = document.getElementById('saveResultsBtn');
+        const pageTransition = document.getElementById('pageTransition');
+        const careerCards = document.querySelectorAll('.career-card');
+        
+        // Modal elements
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalCareerTitle = document.getElementById('modalCareerTitle');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalMatchScore = document.getElementById('modalMatchScore');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalSkills = document.getElementById('modalSkills');
+        const modalLearningPath = document.getElementById('modalLearningPath');
+        const modalSaveBtn = document.getElementById('modalSaveBtn');
+        const modalExploreBtn = document.getElementById('modalExploreBtn');
+        
+        // Career data for modal
+        const careerData = {
+            fullstack: {
+                title: "Full Stack Developer",
+                icon: "fas fa-laptop-code",
+                match: "92% Match",
+                description: "Full Stack Developers build both the front-end and back-end of websites and applications. They work with various programming languages and frameworks to create functional and visually appealing digital products.",
+                skills: ["Programming", "Problem-solving", "Creativity", "Analytical Thinking", "Web Technologies", "Database Management"],
+                learningPath: [
+                    "Learn HTML, CSS, and JavaScript fundamentals",
+                    "Master a front-end framework like React or Vue",
+                    "Learn back-end development with Node.js or Python",
+                    "Understand databases and API integration",
+                    "Build portfolio projects to showcase your skills",
+                    "Learn about deployment and DevOps practices",
+                    "Stay updated with emerging technologies"
+                ]
+            },
+            datascience: {
+                title: "Data Scientist",
+                icon: "fas fa-chart-bar",
+                match: "85% Match",
+                description: "Data Scientists analyze complex data to extract insights and help organizations make data-driven decisions. They use statistical methods, machine learning, and programming to solve business problems.",
+                skills: ["Analytical Thinking", "Statistics", "Programming", "Problem-solving", "Data Visualization", "Machine Learning"],
+                learningPath: [
+                    "Learn Python programming and key libraries (Pandas, NumPy)",
+                    "Study statistics and probability fundamentals",
+                    "Explore machine learning algorithms and techniques",
+                    "Learn data visualization tools like Tableau or Matplotlib",
+                    "Work on real-world data analysis projects",
+                    "Understand big data technologies and databases",
+                    "Develop business acumen for data-driven decisions"
+                ]
+            },
+            uxui: {
+                title: "UX/UI Designer",
+                icon: "fas fa-palette",
+                match: "78% Match",
+                description: "UX/UI Designers create intuitive and visually appealing digital interfaces. They focus on user research, wireframing, prototyping, and testing to ensure products meet user needs.",
+                skills: ["Creativity", "Empathy", "Problem-solving", "Attention to Detail", "User Research", "Visual Design"],
+                learningPath: [
+                    "Learn design principles and color theory",
+                    "Master design tools like Figma or Adobe XD",
+                    "Study user research and testing methodologies",
+                    "Understand information architecture and interaction design",
+                    "Build a portfolio with diverse design projects",
+                    "Learn about accessibility and inclusive design",
+                    "Stay updated with design trends and tools"
+                ]
+            }
+        };
+        
+        // Theme toggle functionality
+        const body = document.body;
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        } else {
+            body.classList.remove('dark-mode');
+            themeToggle.textContent = '🌙';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
+        });
+        
+        // Add hover effects to career cards
+        careerCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('highlight');
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                // Don't remove highlight from the first card (top match)
+                if (!card.classList.contains('highlight') || card === careerCards[0]) return;
+                card.classList.remove('highlight');
+            });
+            
+            // Add click event to open modal
+            card.addEventListener('click', () => {
+                const careerType = card.getAttribute('data-career');
+                openModal(careerType);
+            });
+        });
+        
+        // Save results functionality
+        saveResultsBtn.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-check"></i> Results Saved!';
+            this.style.background = 'var(--success-color)';
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-download"></i> Save Results';
+                this.style.background = '';
+            }, 2000);
+        });
+        
+        // Back button handler with transition
+        backBtn.addEventListener('click', function() {
+            pageTransition.classList.add('fade-out');
+            
+            setTimeout(() => {
+                window.location.href = 'detail.html';
+            }, 600);
+        });
+        
+        // Open modal function
+        function openModal(careerType) {
+            const data = careerData[careerType];
+            
+            // Set modal content
+            modalCareerTitle.textContent = data.title;
+            modalIcon.innerHTML = `<i class="${data.icon}"></i>`;
+            modalMatchScore.textContent = data.match;
+            modalDescription.textContent = data.description;
+            
+            // Set skills
+            modalSkills.innerHTML = '';
+            data.skills.forEach(skill => {
+                const skillTag = document.createElement('span');
+                skillTag.className = 'modal-skill-tag';
+                skillTag.textContent = skill;
+                modalSkills.appendChild(skillTag);
+            });
+            
+            // Set learning path
+            modalLearningPath.innerHTML = '';
+            data.learningPath.forEach(step => {
+                const li = document.createElement('li');
+                li.textContent = step;
+                modalLearningPath.appendChild(li);
+            });
+            
+            // Show modal
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close modal function
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Modal event listeners
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+        
+        // Modal save button
+        modalSaveBtn.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-check"></i> Saved!';
+            this.style.background = 'var(--success-color)';
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-bookmark"></i> Save Career';
+                this.style.background = '';
+            }, 2000);
+        });
+        
+        // Modal explore button
+        modalExploreBtn.addEventListener('click', function() {
+            alert('Redirecting to career exploration resources...');
+            // In a real application, this would redirect to an external resource
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+        
+        // Staggered fade-in animation for career cards
+        function animateCareerCards() {
+            careerCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 300); // 300ms delay between each card
+            });
+        }
+        
+        // On page load
+        window.addEventListener('DOMContentLoaded', function() {
+            // Fade out the transition overlay
+            setTimeout(() => {
+                pageTransition.classList.add('fade-out');
+            }, 500);
+            
+            // Start the staggered animation after a short delay
+            setTimeout(animateCareerCards, 800);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assistant Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --accent-color: #FF9933;
+            --accent-dark: #e07a00;
+            --secondary-color: #555;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --input-bg: #f5f5f5;
+            --user-msg-bg: #FF9933;
+            --bot-msg-bg: #f0f0f0;
+            --bot-msg-color: #333;
+        }
+        
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --accent-color: #FF9933;
+            --accent-dark: #e07a00;
+            --secondary-color: #aaa;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(255, 255, 255, 0.05);
+            --input-bg: #2a2a2a;
+            --user-msg-bg: #FF9933;
+            --bot-msg-bg: #2a2a2a;
+            --bot-msg-color: #f0f0f0;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            transition: background-color 0.5s, color 0.3s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-header {
+            background: var(--card-bg);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 153, 51, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .chat-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-dark));
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .header-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.2rem;
+        }
+        
+        .header-text p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: var(--bg-color);
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+            line-height: 1.5;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--user-msg-bg), var(--accent-dark));
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background: var(--bot-msg-bg);
+            color: var(--bot-msg-color);
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+        
+        .typing-indicator {
+            align-self: flex-start;
+            background: var(--bot-msg-bg);
+            color: var(--bot-msg-color);
+            border-bottom-left-radius: 5px;
+            padding: 1rem 1.5rem;
+            display: none;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 0.3rem;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .quick-reply {
+            background: rgba(255, 153, 51, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-reply:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .chat-input-container {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 153, 51, 0.2);
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: var(--input-bg);
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            color: var(--text-color);
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .chat-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(255, 153, 51, 0.2);
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 153, 51, 0.4);
+        }
+        
+        .send-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 100vh;
+                max-width: 100%;
+            }
+            
+            .chat-header {
+                padding: 1rem;
+            }
+            
+            .header-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .chat-input-container {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+            
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .message {
+                max-width: 90%;
+                padding: 0.8rem 1.2rem;
+            }
+            
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="header-text">
+                    <h1>Career Assistant</h1>
+                    <p>Ask me about career paths and opportunities</p>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">☀️</button>
+        </header>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div>Hello! I'm your Career Assistant. I can help you explore career paths, skills needed, and learning resources. What would you like to know?</div>
+                <div class="quick-replies">
+                    <div class="quick-reply" data-msg="What careers match my skills?">What careers match my skills?</div>
+                    <div class="quick-reply" data-msg="Tell me about tech careers">Tell me about tech careers</div>
+                    <div class="quick-reply" data-msg="How to change careers?">How to change careers?</div>
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here...">
+            <button class="send-btn" id="sendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        // Theme toggle functionality
+        const body = document.body;
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        } else {
+            body.classList.remove('dark-mode');
+            themeToggle.textContent = '🌙';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
+        });
+        
+        // Career-related responses
+        const botResponses = {
+            "hello": "Hello! I'm here to help with your career questions. What would you like to know?",
+            "what careers match my skills": "I'd be happy to help with that! Could you tell me more about your skills and interests?",
+            "tell me about tech careers": "Tech careers are diverse! Popular options include Software Development, Data Science, Cybersecurity, UX/UI Design, and IT Management. Which area interests you most?",
+            "how to change careers": "Career changing is exciting! Start by assessing your transferable skills, researching new fields, networking, and possibly getting additional training or certifications.",
+            "what skills are in demand": "Currently, skills like programming, data analysis, digital marketing, project management, and AI/machine learning are highly sought after across industries.",
+            "career advice": "Great question! It helps to set clear goals, continuously learn new skills, network effectively, and seek mentorship. What specific area do you need advice on?",
+            "default": "I'm here to help with career-related questions. You can ask me about career paths, skills development, job search strategies, or anything else career-related!"
+        };
+        
+        // Get current time for message timestamp
+        function getCurrentTime() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+        
+        // Add a message to the chat
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = isUser ? 'message user-message' : 'message bot-message';
+            
+            if (!isUser && message.includes('?')) {
+                // If it's a bot message with a question, add quick replies
+                const quickRepliesDiv = document.createElement('div');
+                quickRepliesDiv.className = 'quick-replies';
+                
+                // Add some relevant quick replies based on the message
+                if (message.includes('skills')) {
+                    quickRepliesDiv.innerHTML = `
+                        <div class="quick-reply" data-msg="I have technical skills">Technical skills</div>
+                        <div class="quick-reply" data-msg="I have soft skills">Soft skills</div>
+                        <div class="quick-reply" data-msg="Mix of both">Mix of both</div>
+                    `;
+                } else if (message.includes('tech careers')) {
+                    quickRepliesDiv.innerHTML = `
+                        <div class="quick-reply" data-msg="Software Development">Software Development</div>
+                        <div class="quick-reply" data-msg="Data Science">Data Science</div>
+                        <div class="quick-reply" data-msg="Cybersecurity">Cybersecurity</div>
+                    `;
+                } else {
+                    quickRepliesDiv.innerHTML = `
+                        <div class="quick-reply" data-msg="Tell me more">Tell me more</div>
+                        <div class="quick-reply" data-msg="What are the steps?">What are the steps?</div>
+                        <div class="quick-reply" data-msg="Other options">Other options</div>
+                    `;
+                }
+                
+                messageDiv.innerHTML = `
+                    <div>${message}</div>
+                    ${quickRepliesDiv.outerHTML}
+                    <div class="message-time">${getCurrentTime()}</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div>${message}</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+            
+            // Add event listeners to quick replies if it's a bot message
+            if (!isUser) {
+                setTimeout(() => {
+                    const quickReplies = messageDiv.querySelectorAll('.quick-reply');
+                    quickReplies.forEach(reply => {
+                        reply.addEventListener('click', function() {
+                            addMessage(this.getAttribute('data-msg'), true);
+                            setTimeout(() => generateBotResponse(this.getAttribute('data-msg')), 500);
+                        });
+                    });
+                }, 100);
+            }
+        }
+        
+        // Generate bot response based on user message
+        function generateBotResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            let response = botResponses.default;
+            
+            // Check for keywords in the message
+            for (const key in botResponses) {
+                if (message.includes(key)) {
+                    response = botResponses[key];
+                    break;
+                }
+            }
+            
+            // Show typing indicator
+            typingIndicator.style.display = 'block';
+            scrollToBottom();
+            
+            // Simulate typing delay
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                addMessage(response, false);
+            }, 1000 + Math.random() * 1000);
+        }
+        
+        // Scroll to the bottom of the chat
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatInput.value = '';
+                
+                setTimeout(() => generateBotResponse(message), 500);
+            }
+        }
+        
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Quick reply event delegation
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('quick-reply')) {
+                const message = e.target.getAttribute('data-msg');
+                addMessage(message, true);
+                setTimeout(() => generateBotResponse(message), 500);
+            }
+        });
+        
+        // Initial bot message
+        window.addEventListener('DOMContentLoaded', function() {
+            scrollToBottom();
+        });
+    </script>
+</body>
+</html>
